@@ -16,7 +16,7 @@ export default function TotemMap() {
       container: ref.current,
       style: "mapbox://styles/mapbox/light-v11",
       center: [-50.99, -29.94],
-      zoom: 11.6,
+      zoom: 11.1,
       attributionControl: false,
     });
     map.addControl(new mapboxgl.NavigationControl({ showCompass: false }), "top-right");
