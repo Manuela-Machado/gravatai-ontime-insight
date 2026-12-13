@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.18"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
@@ -19,6 +19,7 @@ export type Database = {
           chave: string
           valor: string
         }
+        ComputedFields: never
         Insert: {
           chave: string
           valor: string
@@ -35,6 +36,7 @@ export type Database = {
           codigo: string
           nome: string
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           codigo: string
@@ -58,6 +60,7 @@ export type Database = {
           variante_itinerario: string
           variante_num: number
         }
+        ComputedFields: never
         Insert: {
           dia_tipo: string
           horario: string
@@ -94,6 +97,7 @@ export type Database = {
           nome: string
           ordem: number
         }
+        ComputedFields: never
         Insert: {
           id?: never
           nome: string
@@ -114,6 +118,7 @@ export type Database = {
           ordem: number
           valor: number
         }
+        ComputedFields: never
         Insert: {
           descricao: string
           group_id: number
@@ -145,6 +150,7 @@ export type Database = {
           nome: string
           ordem: number
         }
+        ComputedFields: never
         Insert: {
           cor?: string
           id: string
@@ -166,6 +172,7 @@ export type Database = {
           ordem: number
           texto: string
         }
+        ComputedFields: never
         Insert: {
           category_id: string
           id?: never
@@ -201,6 +208,7 @@ export type Database = {
           nota: number
           totem_id: string
         }
+        ComputedFields: never
         Insert: {
           categoria_id: string
           created_at?: string
@@ -257,6 +265,7 @@ export type Database = {
           lng: number
           query: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string | null
@@ -281,6 +290,7 @@ export type Database = {
           id: number
           texto: string
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           created_at?: string
@@ -303,21 +313,22 @@ export type Database = {
           created_at: string
           distance_m: number
           duration_s: number
-          geometry: Json
+          geometry: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           cache_key: string
           created_at?: string
           distance_m: number
           duration_s: number
-          geometry: Json
+          geometry: NonNullable<Json>
         }
         Update: {
           cache_key?: string
           created_at?: string
           distance_m?: number
           duration_s?: number
-          geometry?: Json
+          geometry?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -331,6 +342,7 @@ export type Database = {
           tipo: string
           totem_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: never
@@ -373,6 +385,7 @@ export type Database = {
           started_at: string
           totem_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           is_demo?: boolean
@@ -409,6 +422,7 @@ export type Database = {
           parada: string | null
           status_manual: string
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           bairro?: string | null
@@ -485,7 +499,7 @@ export type Database = {
         }[]
       }
       painel_totens: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           bairro: string
           id: string
